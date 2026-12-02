@@ -1,0 +1,6 @@
+{
+  "name": "Auditoría UX y CRO · mamimemima.com",
+  "description": "Reporte comparativo de diseño web, experiencia de usuario y propuestas de optimización para conversión basadas en Babynetic, Oli & Carol y Be Mummy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
