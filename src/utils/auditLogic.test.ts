@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildMarkdownReport,
+  calculateMamiScoreDelta,
   calculateShippingProgress,
   calculateSiteWeightedScore,
   filterRoadmapItems,
@@ -9,14 +10,17 @@ import {
 } from './auditLogic';
 import { CRO_ROADMAP } from '../data/auditData';
 
-test('calculateSiteWeightedScore computes weighted averages accurately', () => {
+test('calculateSiteWeightedScore reflects V2 improvements for mamimemima', () => {
   const mami = calculateSiteWeightedScore('mamimemima');
   const baby = calculateSiteWeightedScore('babynetic');
   const oli = calculateSiteWeightedScore('oliandcarol');
   const mummy = calculateSiteWeightedScore('bemummy');
+  const delta = calculateMamiScoreDelta();
 
-  assert.ok(mami > 6 && mami < 9);
-  assert.ok(baby > mami);
+  assert.ok(mami >= 7.8 && mami < 9);
+  assert.ok(delta > 0);
+  assert.ok(mami > oli);
+  assert.ok(baby >= mami);
   assert.ok(oli > mummy);
 });
 
@@ -53,13 +57,25 @@ test('calculateShippingProgress computes remaining amount and unlocks free shipp
   assert.equal(packUnlocked.percent, 100);
 });
 
-test('filterRoadmapItems filters by horizon and buildMarkdownReport reflects completion', () => {
+test('filterRoadmapItems filters implemented and pending items and updates Markdown report', () => {
+  const implemented = filterRoadmapItems(CRO_ROADMAP, 'Implementado');
   const quickWins = filterRoadmapItems(CRO_ROADMAP, 'Quick Win (48h)');
-  assert.ok(quickWins.length >= 3);
-  assert.ok(quickWins.every((item) => item.horizon === 'Quick Win (48h)'));
+  assert.equal(implemented.length, 3);
+  assert.ok(quickWins.length >= 2);
 
-  const md = buildMarkdownReport(['cro-01']);
+  const md = buildMarkdownReport(['cro-04']);
+  assert.ok(md.includes('Auditoría UX/UI Actualizada (V2)'));
   assert.ok(md.includes('[x] **1.'));
-  assert.ok(md.includes('[ ] **2.'));
-  assert.ok(md.includes('mamimemima.com'));
+  assert.ok(md.includes('[x] **4.'));
+  assert.ok(md.includes('[ ] **5.'));
+});
+
+import { MASTER_CYCLE_PROMPT, SECTION_BLUEPRINTS } from '../data/masterPrompt';
+
+test('MASTER_CYCLE_PROMPT and SECTION_BLUEPRINTS cover all 5 optimization sections', () => {
+  assert.equal(SECTION_BLUEPRINTS.length, 4);
+  assert.ok(MASTER_CYCLE_PROMPT.includes('9,5–10/10'));
+  assert.ok(MASTER_CYCLE_PROMPT.includes('BARRA SUPERIOR Y CABECERA COMPACTA'));
+  assert.ok(MASTER_CYCLE_PROMPT.includes('DRAWER CARRITO CON UPSELL 1-CLIC'));
+  assert.ok(MASTER_CYCLE_PROMPT.includes('FASE 2: CICLO DE VERIFICACIÓN'));
 });

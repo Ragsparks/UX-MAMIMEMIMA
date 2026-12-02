@@ -44,6 +44,12 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenExport }) => {
           >
             Plan de acción
           </a>
+          <a
+            href="#prompt-v3"
+            className="hover:text-[#231F1E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Guía V3 y Prompt
+          </a>
         </nav>
 
         <button

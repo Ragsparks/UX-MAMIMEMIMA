@@ -1,6 +1,7 @@
 import {
   CRO_ROADMAP,
   CroRecommendation,
+  MAMI_PREVIOUS_SCORE,
   RoadmapHorizon,
   SITE_PROFILES,
   SiteId,
@@ -20,6 +21,11 @@ export function calculateSiteWeightedScore(siteId: SiteId): number {
   return Math.round(total * 10) / 10;
 }
 
+export function calculateMamiScoreDelta(): number {
+  const current = calculateSiteWeightedScore('mamimemima');
+  return Math.round((current - MAMI_PREVIOUS_SCORE) * 10) / 10;
+}
+
 export interface NameValidationResult {
   cleaned: string;
   letterCount: number;
@@ -32,7 +38,6 @@ export interface NameValidationResult {
 
 export function validatePacifierName(rawName: string): NameValidationResult {
   const trimmed = rawName.trim().toUpperCase();
-  // Allowed: A-Z and Ñ only (mamimemima rule: "Sin tildes ni símbolos: escribe MARIA, no MARÍA. La Ñ sí.")
   const hasInvalidChars = trimmed.length > 0 && /[^A-ZÑ]/.test(trimmed);
   const cleaned = trimmed.replace(/[^A-ZÑ]/g, '');
   const letterCount = cleaned.length;
@@ -132,17 +137,18 @@ export function filterRoadmapItems(
 
 export function buildMarkdownReport(completedIds: string[]): string {
   const mamiScore = calculateSiteWeightedScore('mamimemima');
+  const mamiDelta = calculateMamiScoreDelta();
   const babyScore = calculateSiteWeightedScore('babynetic');
   const oliScore = calculateSiteWeightedScore('oliandcarol');
   const mummyScore = calculateSiteWeightedScore('bemummy');
 
   const lines: string[] = [
-    '# Auditoría UX/UI y Plan de Conversión (CRO) · mamimemima.com',
+    '# Auditoría UX/UI Actualizada (V2) y Plan CRO · mamimemima.com',
     '',
     '## 1. Puntuación Comparativa Global (sobre 10)',
-    `- **babynetic.com**: ${babyScore}/10 — Referente en bundles (AOV), prueba de autoridad y claridad de propuesta.`,
-    `- **oliandcarol.com**: ${oliScore}/10 — Referente en barra dinámica de envío gratis y catálogo de regalo.`,
-    `- **mamimemima.com (Tu web)**: ${mamiScore}/10 — Base editorial sólida y prueba social masiva (4,8/5 en 5.136 reseñas), con gran margen de mejora en AOV, tarjetas y configurador.`,
+    `- **babynetic.com**: ${babyScore}/10 — Referente en bundles (AOV) y prueba de autoridad.`,
+    `- **mamimemima.com (Tu web actualizada)**: ${mamiScore}/10 (+${mamiDelta} pts respecto a ${MAMI_PREVIOUS_SCORE}/10) — Ya supera a Oli & Carol y Be Mummy tras corregir H1, subir reseñas Revi al Hero, añadir swatches y barra dinámica de 39 €.`,
+    `- **oliandcarol.com**: ${oliScore}/10 — Referente en cabecera compacta (72px) y sets de regalo.`,
     `- **bemummy.com**: ${mummyScore}/10 — Buen catálogo de canastillas, penalizado por popup inmediato al segundo 0 y menú saturado.`,
     '',
     '## 2. Hallazgos Clave por Sitio Analizado',
@@ -159,14 +165,15 @@ export function buildMarkdownReport(completedIds: string[]): string {
     lines.push('');
   });
 
-  lines.push('## 3. Plan de Acción Priorizado para mamimemima.com');
+  lines.push('## 3. Estado Actual de Mejoras y Próximos Pasos');
   CRO_ROADMAP.forEach((rec, idx) => {
-    const doneMark = completedIds.includes(rec.id) ? 'x' : ' ';
+    const isDone = rec.implementedOnLive || completedIds.includes(rec.id);
+    const doneMark = isDone ? 'x' : ' ';
     lines.push(
       `- [${doneMark}] **${idx + 1}. ${rec.title}** (${rec.horizon} · Impacto ${rec.impact} · ${rec.expectedLift})`
     );
-    lines.push(`  - *Problema*: ${rec.problemObserved}`);
-    lines.push(`  - *Solución*: ${rec.proposedChange}`);
+    lines.push(`  - *Diagnóstico*: ${rec.problemObserved}`);
+    lines.push(`  - *Acción*: ${rec.proposedChange}`);
   });
 
   return lines.join('\n');

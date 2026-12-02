@@ -5,6 +5,7 @@ export interface UxDimensionScore {
   label: string;
   weight: number;
   scores: Record<SiteId, number>;
+  previousMamiScore: number;
   benchmarkNote: string;
 }
 
@@ -37,7 +38,7 @@ export interface SiteAuditProfile {
   frictions: { title: string; detail: string; severity: 'Alta' | 'Media' | 'Baja' }[];
 }
 
-export type RoadmapHorizon = 'Quick Win (48h)' | 'Medio Plazo (1-2 sem)' | 'Estructural';
+export type RoadmapHorizon = 'Implementado' | 'Quick Win (48h)' | 'Medio Plazo (1-2 sem)' | 'Estructural';
 export type RoadmapArea = 'Home & Hero' | 'Catálogo & Tarjetas' | 'PDP & Configurador' | 'Carrito & AOV' | 'Técnico & SEO';
 
 export interface CroRecommendation {
@@ -52,88 +53,97 @@ export interface CroRecommendation {
   proposedChange: string;
   inspiredBy: string;
   uxPrinciple: string;
+  implementedOnLive?: boolean;
 }
 
 export const SITE_ORDER: SiteId[] = ['mamimemima', 'babynetic', 'oliandcarol', 'bemummy'];
+
+export const MAMI_PREVIOUS_SCORE = 7.2;
 
 export const UX_DIMENSIONS: UxDimensionScore[] = [
   {
     id: 'hero',
     label: 'Claridad Hero y Primer Impacto',
     weight: 0.2,
+    previousMamiScore: 7.4,
     scores: {
-      mamimemima: 7.4,
+      mamimemima: 8.3,
       babynetic: 8.6,
       oliandcarol: 7.2,
       bemummy: 5.2,
     },
     benchmarkNote:
-      'Babynetic combina propuesta clara + ilustración + prensa en el primer pliegue. Be Mummy bloquea el hero al segundo 0 con un popup.',
+      '¡Gran avance en mamimemima! Ya incluye <h1> real en el titular y prueba social (★ 4,8 de 5 · 5.136 opiniones) justo bajo el CTA. Solo resta orientar el CTA secundario hacia Packs Regalo o Diseña el tuyo.',
   },
   {
     id: 'nav',
     label: 'Navegación y Descubrimiento',
     weight: 0.15,
+    previousMamiScore: 7.6,
     scores: {
-      mamimemima: 7.6,
+      mamimemima: 7.8,
       babynetic: 8.4,
       oliandcarol: 6.5,
       bemummy: 6.2,
     },
     benchmarkNote:
-      'mamimemima tiene 6 categorías limpias, pero doble fila (115px). Oli & Carol oculta el menú en hamburguesa en escritorio; Be Mummy satura con 8 ítems sobre foto.',
+      'Cabecera ajustada a 106 px con 6 categorías claras. Aún mantiene doble fila (logo arriba + menú abajo) frente a los 72 px en una fila de Oli & Carol.',
   },
   {
     id: 'pdp',
     label: 'Ficha de Producto y Personalización',
     weight: 0.25,
+    previousMamiScore: 7.2,
     scores: {
-      mamimemima: 7.2,
+      mamimemima: 8.1,
       babynetic: 8.8,
       oliandcarol: 8.0,
       bemummy: 6.8,
     },
     benchmarkNote:
-      'mamimemima brilla con el configurador "Diseña el tuyo", pero pierde la vista previa al hacer scroll y los modelos fijos carecen de preview del nombre.',
+      'Excelente mejora: el configurador ya tiene visor sticky (mmc__vista) y las fichas muestran regla de 8 letras, barra sticky y confianza cerca del botón. Sigue faltando preview en vivo del nombre en modelos fijos (Sweet, Mapache).',
   },
   {
     id: 'trust',
     label: 'Prueba Social y Confianza',
     weight: 0.15,
+    previousMamiScore: 8.1,
     scores: {
-      mamimemima: 8.1,
+      mamimemima: 8.8,
       babynetic: 8.9,
       oliandcarol: 7.8,
       bemummy: 6.9,
     },
     benchmarkNote:
-      'mamimemima tiene 5.136 reseñas (4,8/5) y norma EN 12586, pero las entierra al final de la Home y dentro de acordeones en PDP.',
+      'Al subir "4,8 de 5 · 5.136 opiniones en Revi" al Hero y "Plazo de taller: 2 días" a la ficha, mamimemima casi iguala a Babynetic. Falta mostrar la valoración 4,8 ★ en las tarjetas del catálogo.',
   },
   {
     id: 'aov',
     label: 'Estrategia de Ticket Medio (AOV)',
     weight: 0.15,
+    previousMamiScore: 5.4,
     scores: {
-      mamimemima: 5.4,
+      mamimemima: 7.1,
       babynetic: 9.0,
       oliandcarol: 8.5,
       bemummy: 7.9,
     },
     benchmarkNote:
-      'Oli & Carol muestra barra dinámica de envío gratis en cabecera; Babynetic impulsa "Build Your Own Bib Set". mamimemima vende piezas sueltas (15,95€) bajo el umbral de 39€.',
+      'Gran salto al incorporar la barra dinámica en el carrito ("¡Te faltan 23,05 € para el envío gratis!"). El siguiente paso clave es añadir sugerencias de 1 clic dentro del propio carrito y un constructor de Canastilla Regalo.',
   },
   {
     id: 'tech',
     label: 'Higiene Técnica, SEO y Móvil',
     weight: 0.1,
+    previousMamiScore: 7.5,
     scores: {
-      mamimemima: 7.5,
+      mamimemima: 8.2,
       babynetic: 6.8,
       oliandcarol: 7.0,
       bemummy: 5.6,
     },
     benchmarkNote:
-      'mamimemima mantiene 0 imágenes rotas y 8% sticky móvil, pero usa el <h1> en el logo (h1Text vacío) y el marquee superior recorta texto en móvil y desktop.',
+      '<h1> semántico corregido, 0 imágenes rotas y sticky móvil limpio (66 px). Sigue recortándose el marquee superior y hay un bloque <style> inline dentro del texto del Cart Drawer.',
   },
 ];
 
@@ -142,16 +152,16 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
     id: 'mamimemima',
     name: 'mamimemima.com',
     url: 'https://mamimemima.com/',
-    role: 'Tu web actual (Sujeto de auditoría)',
+    role: 'Tu web actualizada (Re-auditoría V2)',
     platform: 'Shopify',
     market: 'España · Puericultura personalizada',
-    freeShippingRule: '4,95 € · Gratis desde 39 €',
+    freeShippingRule: '4,95 € · Gratis desde 39 € (con barra dinámica en carrito)',
     summary:
-      'Base visual cálida, honesta y muy bien posicionada en confianza real (4,8/5 en 5.136 opiniones Revi y +10.000 chupeteros vendidos desde 2016). Su principal freno de conversión está en la fricción del recorrido: tarjetas sin interacción ni prueba social visible, falta de barra de progreso para envío gratis (39 €), preview no fijado en el configurador y un banner superior en marquee que se corta.',
+      'Evolución notable (+0,9 puntos globales: de 7,2 a 8,1/10), superando ya a Oli & Carol (7,6) y Be Mummy (6,5). Has corregido el <h1> semántico en el Hero, subido las 5.136 opiniones Revi al primer pantallazo, añadido bolitas de color clicables en tarjetas, activado la barra de progreso hacia los 39 € en el carrito y fijado el visor del configurador. Los últimos frenos están en el marquee recortado, el upsell dentro del carrito y la vista previa del nombre en modelos estándar.',
     typography: {
       display: 'Fraunces (serif editorial)',
       body: 'Jost (sans geométrica)',
-      h1Size: '48,4 px (aplicado en H2; H1 real vacío en logo)',
+      h1Size: '48,4 px (<h1> real en Hero: "Pequeños detalles con su nombre")',
       bodySize: '17,6 px',
     },
     palette: [
@@ -161,50 +171,55 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
       { hex: '#2E2825', name: 'Tinta cacao' },
     ],
     observedMetrics: {
-      scrollHeightPx: 4703,
-      headerHeightPx: 115,
+      scrollHeightPx: 4733,
+      headerHeightPx: 106,
       imgCount: 18,
       navItemsCount: 6,
-      h1Audit: 'Defecto SEO/A11y: <h1> envuelve el logo (texto vacío); titular hero es <h2>',
-      consoleIssues: '2 errores CSP menores de Shop.app (sin fallos de tema ni imágenes rotas)',
-      arrivalPopup: 'Sin popup intrusivo de bienvenida (buena práctica)',
+      h1Audit: 'Corregido: <h1> real en Hero ("Pequeños detalles con su nombre")',
+      consoleIssues: '0 imágenes rotas · 2 avisos menores CSP de Shop.app',
+      arrivalPopup: 'Sin popup bloqueante al aterrizar (excelente práctica)',
     },
     strengths: [
       {
-        title: 'Identidad editorial honesta y fotografía real cercana',
-        detail: 'Paleta #FDFAF7 + Fraunces + foto de bebé usando el chupetero genera cercanía inmediata sin parecer genérica.',
-        adoptForMami: 'Mantener la estética artesanal y elevar la visibilidad de la certificación EN 12586 en el primer pliegue.',
+        title: 'Hero renovado con <h1> real y prueba social Revi en primer pliegue',
+        detail: 'Ahora incluye "HECHOS A MANO EN ESPAÑA", titular <h1> limpio y "★ 4,8 de 5 · 5.136 opiniones de familias en Revi" justo debajo del CTA.',
+        adoptForMami: 'Consolidado. Solo queda probar en A/B cambiar el enlace secundario "Ver bodies" por "Packs regalo" o "Diseña el tuyo".',
       },
       {
-        title: 'Configurador visual "Diseña el tuyo" integrado',
-        detail: 'Permite elegir nombre, modelo base y pieza por pieza viendo el límite de seguridad de 22 cm y norma de tildes/Ñ.',
-        adoptForMami: 'Fijar (sticky) el lienzo de vista previa al hacer scroll y compactarlo en móvil para no perder contexto.',
+        title: 'Swatches de color interactivos en tarjetas (mm-card-colors__dot)',
+        detail: 'Las tarjetas de chupeteros y bodies ya muestran selector visual de colores con indicador +1 cuando hay más tonos.',
+        adoptForMami: 'Siguiente paso: añadir la micro-nota "4,8 ★" y un enlace directo "Personalizar →" en cada tarjeta.',
       },
       {
-        title: 'Prueba social verificada masiva (5.136 reseñas en Revi)',
-        detail: 'Un 4,8/5 verificado con +10.000 unidades vendidas es superior a la media del sector.',
-        adoptForMami: 'Subir el sello de 4,8★ junto al CTA del Hero y dentro de cada tarjeta de producto.',
+        title: 'Barra dinámica de envío gratis (39 €) y visor sticky en Configurador',
+        detail: 'El Cart Drawer calcula en vivo cuánto falta ("¡Te faltan 23,05 € para el envío gratis!") y el configurador fija la vista previa (mmc__vista) al hacer scroll.',
+        adoptForMami: 'Añadir 2 productos complementarios de 1 clic dentro del Cart Drawer para que el usuario alcance los 39 € sin salir del carrito.',
+      },
+      {
+        title: 'Ficha de producto con reglas claras, confianza visible y barra sticky',
+        detail: 'Muestra "Máximo 8 letras, sin tildes ni símbolos. La Ñ sí", plazo de taller (2 días) y barra sticky de añadir al carrito.',
+        adoptForMami: 'Incorporar vista previa en vivo de las letras sobre el chupetero también en modelos estándar como Sweet, Mapache o Koala.',
       },
     ],
     frictions: [
       {
-        title: 'H1 semántico vacío en el logo y marquee recortado',
-        detail: 'El marquee superior corta texto en desktop ("hupeteros vendidos") y en móvil ("4,8 de 5 en 5.136 opinio..."). El titular hero usa <h2> en vez de <h1>.',
+        title: 'Cart Drawer con barra de envío gratis pero sin Upsell / Cross-Sell (hasUpsell: false)',
+        detail: 'Avisa de que faltan 23,05 € para envío gratis, pero no ofrece sugerencias rápidas (ej. Mordedor 12,95 € o Body 15,95 €) dentro del propio drawer.',
         severity: 'Alta',
       },
       {
-        title: 'Tarjetas de producto pasivas sin swatches vivos ni valoración',
-        detail: 'En Home, los colores aparecen como texto plano ("Pink, Mint, Blue") sin selector visual de color, sin estrellas y sin botón directo de personalización.',
-        severity: 'Alta',
+        title: 'Marquee superior sigue recortando texto en desktop y móvil',
+        detail: 'En 1440 px se corta "sde 2016 ... en 5.1" y en 390 px "er: 2 días laborables...". Además el drawer incluye CSS inline dentro del bloque de texto.',
+        severity: 'Media',
       },
       {
-        title: 'Brecha de ticket medio: productos de 15,95 € frente a envío gratis en 39 €',
-        detail: 'No existe barra dinámica en carrito ("Te faltan X € para envío gratis") ni constructor de Packs Regalo para cruzar los 39 €.',
-        severity: 'Alta',
+        title: 'Modelos prediseñados (Sweet, Mapache, Koala) sin vista previa del nombre',
+        detail: 'Al escribir el nombre en la ficha estándar no se previsualiza cómo queda sobre las cuentas de silicona, y las tarjetas de la Home no muestran aún estrellas Revi ni CTA.',
+        severity: 'Media',
       },
       {
-        title: 'Configurador y PDP sin preview fijado ni refuerzo de compra en móvil',
-        detail: 'En móvil, al bajar a elegir cuentas o leer la norma EN 12586, desaparecen la imagen del chupetero y el botón "Añadir al carrito". En modelos fijos (Sweet) falta vista previa del nombre.',
+        title: 'Cabecera en 2 filas (106 px) y ausencia de constructor unificado de Canastilla',
+        detail: 'La colección Regalos muestra productos sueltos y un pack chupetero+sonajero, pero falta un configurador de Canastilla completa (Chupetero + Body + Sonajero) con un solo campo de nombre.',
         severity: 'Media',
       },
     ],
@@ -218,11 +233,11 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
     market: 'EE. UU. · Baberos y peleles magnéticos patentados',
     freeShippingRule: 'Gratis desde $45',
     summary:
-      'Referente en arquitectura de conversión directa. Resuelve en segundos qué vende, por qué es único (patente magnética / bordado) y quién lo avala (franja de medios inmediatamente debajo del Hero). Su constructor "Build Your Own Bib Set" es el patrón clave a adaptar para packs regalo en mamimemima.',
+      'Referente en arquitectura de conversión directa. Resuelve en segundos qué vende, por qué es único (patente magnética / bordado) y quién lo avala (franja de medios inmediatamente debajo del Hero). Su constructor "Build Your Own Bib Set" sigue siendo el mejor modelo para ampliar el ticket medio en mamimemima.',
     typography: {
       display: 'Serif editorial itálica + Greycliff CF',
       body: 'Greycliff CF',
-      h1Size: 'Logo en H1 (defecto compartido)',
+      h1Size: 'Logo en H1 (defecto que mamimemima ya superó)',
       bodySize: '16 px',
     },
     palette: [
@@ -242,14 +257,14 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
     },
     strengths: [
       {
-        title: 'Franja de autoridad inmediata bajo el Hero',
-        detail: 'Coloca logos de prensa (Babylist, Parents, Pantone) en alto contraste azul cobalto justo al borde del primer pliegue.',
-        adoptForMami: 'Sustituir la franja actual de 6 iconos pequeños por un bloque de autoridad con "4,8/5 en 5.136 familias · EN 12586 · +10.000 vendidos".',
-      },
-      {
         title: 'Constructor de Packs ("Build Your Own Bib Set") en nav principal',
         detail: 'Eleva el concepto de "arma tu pack con descuento" al menú superior para aumentar unidades por pedido.',
-        adoptForMami: 'Crear "Crea tu Canastilla (Chupetero + Body + Mordedor)" para superar fácilmente los 39 € de envío gratis.',
+        adoptForMami: 'Crear "Crea tu Canastilla (Chupetero + Body + Mordedor)" para superar los 39 € con un solo nombre.',
+      },
+      {
+        title: 'Franja de autoridad inmediata bajo el Hero',
+        detail: 'Coloca logos de prensa (Babylist, Parents, Pantone) en alto contraste azul cobalto justo al borde del primer pliegue.',
+        adoptForMami: 'mamimemima ya subió el sello Revi al Hero; reforzar la franja inferior con icono EN 12586 más visible.',
       },
       {
         title: 'Sección UGC "Real Parents, Real Moments"',
@@ -264,8 +279,8 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
         severity: 'Media',
       },
       {
-        title: 'Página excesivamente larga (8.259 px, 70 imágenes)',
-        detail: 'Riesgo de fatiga de scroll en móvil y errores JS en consola (theme-global.js).',
+        title: 'Página excesivamente larga (8.259 px, 70 imágenes) y errores JS',
+        detail: 'Riesgo de fatiga de scroll en móvil y errores en consola (theme-global.js).',
         severity: 'Media',
       },
     ],
@@ -279,7 +294,7 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
     market: 'Internacional (ES/EN/FR/IT) · Caucho natural y regalos',
     freeShippingRule: 'Barra dinámica: "YOU ARE €55,00 AWAY FROM FREE SHIPPING"',
     summary:
-      'Marca española con proyección global que domina la estética minimalista de producto y los disparadores de ticket medio. Su barra superior dinámica calcula en vivo cuánto falta para el envío gratis y su catálogo organiza los productos por packs y ocasiones de regalo ("Baby Gift Sets", "Christmas Gift Guide").',
+      'Marca española con proyección global que domina la estética minimalista de producto y los disparadores de ticket medio. Con la última actualización de mamimemima, tu tienda ya ha superado a Oli & Carol en puntuación global (8,0 vs 7,6) al mantener el menú visible en escritorio y una mejor higiene técnica.',
     typography: {
       display: 'Sans geométrica bold',
       body: 'Sans geométrica limpia',
@@ -303,30 +318,25 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
     },
     strengths: [
       {
-        title: 'Barra dinámica de envío gratis desde la cabecera',
-        detail: 'Comunica al instante cuánto falta en euros ("YOU ARE €55,00 AWAY FROM FREE SHIPPING") incentivando añadir un segundo artículo.',
-        adoptForMami: 'Implementar barra dinámica en el Drawer del Carrito y cabecera: "Te faltan 23,05 € para envío gratis (desde 39 €)".',
-      },
-      {
         title: 'Header ultra compacto (72 px) en una sola línea',
-        detail: 'Ahorra más de 40 px verticales respecto a mamimemima (115 px), dejando respirar el Hero.',
+        detail: 'Ahorra ~34 px verticales respecto a mamimemima (106 px), dejando respirar el Hero.',
         adoptForMami: 'Pasar la cabecera de mamimemima de 2 filas a 1 sola fila equilibrada en desktop.',
       },
       {
         title: 'Merchandising orientado a regalo ("Baby Gift Sets")',
         detail: 'Agrupa artículos individuales en packs estacionales listos para regalar.',
-        adoptForMami: 'Destacar packs de nacimiento listos para regalo directamente en la categoría "Regalos".',
+        adoptForMami: 'Ampliar la colección Regalos de mamimemima con 3-4 packs cerrados de nacimiento (>39 €).',
       },
     ],
     frictions: [
       {
         title: 'Menú hamburguesa en escritorio (1440 px)',
-        detail: 'Oculta todas las categorías tras un icono de 3 líneas en desktop, obligando a un clic extra para descubrir el catálogo.',
+        detail: 'Oculta todas las categorías tras un icono de 3 líneas en desktop, obligando a un clic extra.',
         severity: 'Alta',
       },
       {
         title: 'Bajo contraste en texto verde sobre fotografía y exceso de sellos',
-        detail: 'Las pegatinas circulares repetidas y el verde sobre foto oscura dificultan la lectura rápida.',
+        detail: 'Las pegatinas circulares repetidas dificultan la lectura rápida.',
         severity: 'Media',
       },
     ],
@@ -335,12 +345,12 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
     id: 'bemummy',
     name: 'bemummy.com',
     url: 'https://bemummy.com/',
-    role: 'Referente #3 · Arquitectura de Canastillas y Etapas (Antipatrón Popups)',
+    role: 'Referente #3 · Arquitectura de Canastillas (Antipatrón Popups)',
     platform: 'WooCommerce / WordPress',
     market: 'España · Puericultura y canastillas personalizadas',
     freeShippingRule: 'Envío 3,50 € · Gratis desde 60 €',
     summary:
-      'Competidor directo en España con un catálogo amplio segmentado por etapas (Newborn, Bebé, Mamá, Regalos) y fuerte oferta de canastillas personalizadas. Sin embargo, ilustra errores críticos de UX que mamimemima debe evitar: un popup inmediato de newsletter que tapa toda la portada y un menú superior transparente saturado con 8 enlaces.',
+      'Competidor directo en España con un catálogo amplio segmentado por etapas (Newborn, Bebé, Mamá, Regalos) y fuerte oferta de canastillas personalizadas. Ilustra errores críticos de UX que mamimemima ha evitado con éxito: popup bloqueante al segundo 0 y menú transparente saturado.',
     typography: {
       display: 'Freight Big Pro (serif editorial)',
       body: 'Quicksand (sans redondeada)',
@@ -366,7 +376,7 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
       {
         title: 'Categorización por packs de regalo y canastillas de nacimiento',
         detail: 'Ofrece "Cajas Regalo Recién Nacido" y "Canastillas Personalizadas" con ticket alto.',
-        adoptForMami: 'Crear 3-4 cajas regalo cerradas (39€-55€) con chupetero + body + mordedor.',
+        adoptForMami: 'Crear 3-4 cajas regalo cerradas (39€-55€) con chupetero + body + mordedor en mamimemima.',
       },
       {
         title: 'Asistencia rápida visible (widget de contacto)',
@@ -382,7 +392,7 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
       },
       {
         title: 'Menú sobrecargado (8 ítems) con bajo contraste sobre foto',
-        detail: 'Texto blanco superpuesto a fotografía clara de muñecos dificulta la legibilidad.',
+        detail: 'Texto blanco superpuesto a fotografía clara dificulta la legibilidad.',
         severity: 'Alta',
       },
       {
@@ -397,122 +407,130 @@ export const SITE_PROFILES: Record<SiteId, SiteAuditProfile> = {
 export const CRO_ROADMAP: CroRecommendation[] = [
   {
     id: 'cro-01',
-    title: 'Corregir H1 semántico en Hero y reemplazar marquee recortado por barra estática legible',
-    area: 'Técnico & SEO',
-    horizon: 'Quick Win (48h)',
+    title: 'H1 semántico en Hero + Prueba social Revi (4,8★ · 5.136 opiniones) bajo el CTA',
+    area: 'Home & Hero',
+    horizon: 'Implementado',
     impact: 'Alto',
     effort: 'Bajo',
-    expectedLift: '+8–12% CTR desde buscadores y legibilidad móvil 100%',
+    expectedLift: 'Ya activo en tu web (+0,9 pts en Hero)',
     problemObserved:
-      'El <h1> actual envuelve el logotipo (texto vacío) y el marquee superior recorta frases en 1440px y 390px ("4,8 de 5 en 5.136 opinio...").',
+      'En la auditoría inicial el <h1> estaba vacío sobre el logo y las 5.136 reseñas no aparecían en el primer pantallazo.',
     proposedChange:
-      'Mover el <h1> a "Pequeños detalles con su nombre" (48px Fraunces), dejar el logo en <a> y usar una barra superior fija con 2 datos clave: "4,8★ (5.136 opiniones) · Envío gratis desde 39 €".',
-    inspiredBy: 'Oli & Carol (claridad de barra superior) + mejores prácticas WAI-ARIA',
-    uxPrinciple: 'Jerarquía semántica y carga cognitiva mínima',
+      'Verificado en vivo: el titular "Pequeños detalles con su nombre" ya es <h1> real y luce "★ 4,8 de 5 · 5.136 opiniones de familias en Revi" justo debajo del CTA.',
+    inspiredBy: 'Babynetic (prueba de autoridad inmediata)',
+    uxPrinciple: 'Jerarquía semántica y adyacencia de prueba social',
+    implementedOnLive: true,
   },
   {
     id: 'cro-02',
-    title: 'Elevar prueba social (4,8★ · 5.136 opiniones) y norma EN 12586 junto al CTA del Hero',
-    area: 'Home & Hero',
-    horizon: 'Quick Win (48h)',
+    title: 'Swatches de color interactivos (mm-card-colors__dot) y barra dinámica de Envío Gratis (39 €)',
+    area: 'Carrito & AOV',
+    horizon: 'Implementado',
     impact: 'Alto',
-    effort: 'Bajo',
-    expectedLift: '+10–15% tasa de clic en CTA principal del Hero',
+    effort: 'Medio',
+    expectedLift: 'Ya activo en tu web (+1,7 pts en AOV)',
     problemObserved:
-      'Las 5.136 reseñas de Revi y la certificación EN 12586 están separadas del Hero o al final de la Home.',
+      'Antes los colores eran texto plano y el carrito no mostraba cuánto faltaba para envío gratis.',
     proposedChange:
-      'Añadir micro-línea de prueba verificada justo debajo del subtítulo del Hero y orientar el CTA principal a "Diseñar mi chupetero" + secundario "Ver packs regalo".',
-    inspiredBy: 'Babynetic (prueba de autoridad inmediata bajo el pliegue)',
-    uxPrinciple: 'Adyacencia de prueba social (Claim-to-Proof Adjacency)',
+      'Verificado en vivo: las tarjetas ya tienen bolitas clicables y el Cart Drawer calcula "¡Te faltan 23,05 € para el envío gratis!" con barra visual.',
+    inspiredBy: 'Oli & Carol (barra de envío en vivo)',
+    uxPrinciple: 'Efecto gradiente de meta (Goal-Gradient Effect)',
+    implementedOnLive: true,
   },
   {
     id: 'cro-03',
-    title: 'Compactar cabecera de 2 filas (115 px) a 1 sola fila limpia (~72 px)',
-    area: 'Home & Hero',
-    horizon: 'Quick Win (48h)',
-    impact: 'Medio',
-    effort: 'Bajo',
-    expectedLift: '+43 px de visibilidad directa de producto above-the-fold',
+    title: 'Visor sticky en Configurador (mmc__vista), barra sticky en PDP y regla clara de 8 letras',
+    area: 'PDP & Configurador',
+    horizon: 'Implementado',
+    impact: 'Alto',
+    effort: 'Medio',
+    expectedLift: 'Ya activo en tu web (+0,9 pts en PDP)',
     problemObserved:
-      'La cabecera actual apila logo arriba + 6 enlaces abajo (115px), empujando la franja de confianza casi fuera de pantalla en portátiles 768px.',
+      'Antes el visor del configurador se perdía al bajar y la PDP carecía de refuerzo sticky al hacer scroll.',
     proposedChange:
-      'Alinear logo a la izquierda o centro con 5-6 enlaces en una sola fila (siguiendo el patrón compacto de Oli & Carol pero manteniendo navegación visible en escritorio).',
-    inspiredBy: 'Oli & Carol (altura compacta) sin ocultar el menú tras hamburguesa',
-    uxPrinciple: 'Presencia visual en el primer pantallazo (Above-the-Fold)',
+      'Verificado en vivo: el configurador fija la vista previa y las fichas muestran la regla de letras/Ñ, plazo de taller y botón sticky.',
+    inspiredBy: 'Mejora directa sobre flujo propio de mamimemima',
+    uxPrinciple: 'Visibilidad del estado del sistema',
+    implementedOnLive: true,
   },
   {
     id: 'cro-04',
-    title: 'Swatches de color interactivos, estrellas Revi y botón "Personalizar" en tarjetas',
+    title: 'Reemplazar el marquee superior recortado por barra estática y limpiar CSS inline del Cart Drawer',
+    area: 'Técnico & SEO',
+    horizon: 'Quick Win (48h)',
+    impact: 'Medio',
+    effort: 'Bajo',
+    expectedLift: '+100% legibilidad superior en 390px y 1440px',
+    problemObserved:
+      'El marquee superior sigue cortando el texto en los bordes ("sde 2016 ... en 5.1" en desktop y "er: 2 días..." en móvil) y el Cart Drawer contiene un <style> dentro del bloque legible.',
+    proposedChange:
+      'Sustituir el marquee en movimiento por una barra estática centrada ("Envío gratis desde 39 € · Taller 2 días · 4,8★ Revi") y mover los estilos .mm-envio-gratis al CSS del tema.',
+    inspiredBy: 'Oli & Carol (claridad de barra superior)',
+    uxPrinciple: 'Legibilidad inmediata sin movimiento distractor',
+    implementedOnLive: false,
+  },
+  {
+    id: 'cro-05',
+    title: 'Añadir Upsell / Cross-Sell de 1 clic dentro del Cart Drawer (junto a la barra de 39 €)',
+    area: 'Carrito & AOV',
+    horizon: 'Quick Win (48h)',
+    impact: 'Alto',
+    effort: 'Bajo',
+    expectedLift: '+15–22% Ticket Medio (AOV) de 19€ a >39€',
+    problemObserved:
+      'La barra de envío gratis ya dice "Te faltan 23,05 €", pero actualmente el drawer no muestra ningún producto complementario para añadir al instante (hasUpsell: false).',
+    proposedChange:
+      'Insertar 2 tarjetas compactas bajo los ítems del carrito ("Añade un Mordedor 12,95 €" o "Body a juego 15,95 €") con botón "+ Añadir" para cruzar los 39 € en 1 clic.',
+    inspiredBy: 'Babynetic + Oli & Carol (conversión en Slide-Cart)',
+    uxPrinciple: 'Reducción de fricción en el impulso de compra',
+    implementedOnLive: false,
+  },
+  {
+    id: 'cro-06',
+    title: 'Añadir valoración 4,8 ★ y enlace directo "Personalizar →" en tarjetas + compactar cabecera a 1 fila',
     area: 'Catálogo & Tarjetas',
     horizon: 'Medio Plazo (1-2 sem)',
     impact: 'Alto',
     effort: 'Medio',
-    expectedLift: '+14–20% paso de Home/Colección a Ficha de Producto',
+    expectedLift: '+10–15% paso de Home a ficha de producto',
     problemObserved:
-      'Las tarjetas de "Elige tu chupetero" muestran colores como texto plano ("Pink, Mint, Blue") sin cambiar foto, sin valoración 4,8★ y sin llamada a la acción.',
+      'Aunque las tarjetas ya tienen swatches visuales, siguen sin mostrar estrellas Revi (hasRating: false) ni botón de personalización. La cabecera mide 106 px en 2 filas.',
     proposedChange:
-      'Convertir los nombres de color en bolitas de color clicables que previsualizan la variante, añadir "4,8 ★ (Revi)" y un enlace/botón claro "Personalizar con su nombre →".',
-    inspiredBy: 'Babynetic (exploración visual inmediata en grid)',
-    uxPrinciple: 'Reducción de coste de interacción (Interaction Cost)',
+      'Mostrar "4,8 ★" discreto junto al título o precio, añadir CTA textual "Personalizar con nombre →" y probar una cabecera en 1 sola fila (~72 px) en escritorio.',
+    inspiredBy: 'Babynetic (densidad de confianza) + Oli & Carol (cabecera 72px)',
+    uxPrinciple: 'Presencia visual above-the-fold y claridad de acción',
+    implementedOnLive: false,
   },
   {
-    id: 'cro-05',
-    title: 'Barra dinámica de Envío Gratis (39 €) y Cross-Sell de Packs en Drawer Carrito',
-    area: 'Carrito & AOV',
+    id: 'cro-07',
+    title: 'Vista previa tipográfica del nombre en modelos prediseñados (Sweet, Mapache, Koala)',
+    area: 'PDP & Configurador',
     horizon: 'Medio Plazo (1-2 sem)',
     impact: 'Alto',
     effort: 'Medio',
-    expectedLift: '+18–26% Valor Medio de Pedido (AOV) de 19€ a >39€',
+    expectedLift: '+12–16% tasa de Añadir al Carrito en fichas estándar',
     problemObserved:
-      'Un chupetero cuesta 15,95 €–19,95 €, muy por debajo de los 39 € de envío gratis. El carrito vacío o con 1 producto no sugiere complementos ni muestra cuánto falta.',
+      'En "Diseña tu chupetero" el usuario ve su nombre al instante, pero en los modelos más vendidos (Chupetero Sweet) escribe el nombre en un input sin previsualización visual (hasNamePreview: false).',
     proposedChange:
-      'Integrar barra de progreso viva en el Slide-Cart ("Te faltan 23,05 € para envío gratis") + 2 sugerencias de 1 clic (Mordedor 12,95 € o Body personalizado 15,95 €).',
-    inspiredBy: 'Oli & Carol (barra de envío en vivo) + Babynetic (añadido de sets)',
-    uxPrinciple: 'Efecto gradiente de meta (Goal-Gradient Effect)',
+      'Renderizar una tira visual en vivo con las cuentas y las letras del bebé debajo del campo "Nombre del bebé *" cuando el cliente teclea su nombre.',
+    inspiredBy: 'Extensión de la mejor característica de mamimemima',
+    uxPrinciple: 'Feedback inmediato y confianza en personalización',
+    implementedOnLive: false,
   },
   {
-    id: 'cro-06',
-    title: 'Constructor de "Pack Canastilla / Regalo Personalizado" (Chupetero + Body + Sonajero)',
+    id: 'cro-08',
+    title: 'Constructor unificado de "Canastilla / Pack Regalo Personalizado" (>39 €)',
     area: 'Carrito & AOV',
     horizon: 'Estructural',
     impact: 'Alto',
     effort: 'Alto',
-    expectedLift: '+22–30% ingresos en categoría Regalos',
+    expectedLift: '+20–28% ingresos en categoría Regalos',
     problemObserved:
-      'Quien busca un regalo de nacimiento tiene que configurar e introducir el nombre por separado en 2 o 3 fichas distintas.',
+      'La colección Regalos incluye productos sueltos y un pack chupetero+sonajero, obligando a personalizar varias fichas por separado si se quiere regalar chupetero + body + mordedor.',
     proposedChange:
-      'Crear un flujo unificado de pack regalo donde el usuario escribe el nombre del bebé UNA sola vez, elige paleta (Pink/Mint/Blue/Natural) y recibe caja regalo + envío gratis garantizado (>39 €).',
+      'Crear una página de Pack Regalo donde se introduce el nombre del bebé UNA sola vez, se elige paleta (Pink/Mint/Blue/Natural) y se añade la canastilla completa con envío gratis incluido.',
     inspiredBy: 'Babynetic ("Build Your Own Bib Set") + Be Mummy ("Canastillas")',
-    uxPrinciple: 'Eliminación de pasos repetitivos en flujos de compra',
-  },
-  {
-    id: 'cro-07',
-    title: 'Vista previa sticky en el Configurador y previsualización de nombre en modelos fijos',
-    area: 'PDP & Configurador',
-    horizon: 'Medio Plazo (1-2 sem)',
-    impact: 'Alto',
-    effort: 'Medio',
-    expectedLift: '+12–18% tasa de "Añadir al carrito" en productos personalizados',
-    problemObserved:
-      'En "Diseña tu chupetero", el preview desaparece al hacer scroll (sobre todo en móvil). En modelos fijos como "Chupetero Sweet", escribir el nombre en el input no muestra cómo queda visualmente.',
-    proposedChange:
-      'Hacer sticky el visor del chupetero en desktop/móvil (sin watermark encima), añadir medidor visual de seguridad de 22 cm y mostrar una tira visual en vivo con las letras sobre el chupetero también en modelos estándar.',
-    inspiredBy: 'Mejora directa sobre la ventaja competitiva única de mamimemima',
-    uxPrinciple: 'Visibilidad del estado del sistema y feedback inmediato',
-  },
-  {
-    id: 'cro-08',
-    title: 'Barra sticky inferior en PDP móvil + chips visibles de EN 12586 y Plazo 2 días',
-    area: 'PDP & Configurador',
-    horizon: 'Quick Win (48h)',
-    impact: 'Medio',
-    effort: 'Bajo',
-    expectedLift: '+7–11% conversión móvil en fichas largas',
-    problemObserved:
-      'La certificación EN 12586, el plazo de taller (2 días) y el botón "Añadir al carrito" quedan ocultos en acordeones o fuera de vista al hacer scroll en móvil.',
-    proposedChange:
-      'Mostrar un resumen escaneable de 3 líneas encima del botón de compra ("Taller 2 días · Envío 48h · Norma EN 12586 sin BPA") y activar barra sticky inferior (<= 64px) con precio y CTA al bajar.',
-    inspiredBy: 'Estándar UX móvil e-commerce puericultura',
-    uxPrinciple: 'Reducción de ansiedad previa a la compra (Trust Near CTA)',
+    uxPrinciple: 'Eliminación de pasos repetitivos',
+    implementedOnLive: false,
   },
 ];

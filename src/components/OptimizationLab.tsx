@@ -113,10 +113,10 @@ export const OptimizationLab: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="text-xl font-semibold text-[#231F1E] mb-1">
-                Propuesta A · Cabecera compacta, H1 semántico y Hero con prueba social
+                Propuesta A · Siguiente paso en Cabecera y Hero (sobre tu V2 actual)
               </h3>
               <p className="text-sm text-[#574F4B]">
-                Elimina el marquee recortado, reduce la cabecera de 115 px a 72 px y sitúa las 5.136 reseñas y la norma EN 12586 junto al CTA principal.
+                Ya corregiste el H1 y subiste las 5.136 reseñas al Hero. El siguiente salto es eliminar el marquee recortado, compactar la cabecera de 106 px a 72 px y dirigir el CTA secundario a Packs Regalo.
               </p>
             </div>
             <div className="inline-flex items-center gap-1 p-1 bg-[#EFEAE3] rounded-lg shrink-0 self-start">
@@ -129,7 +129,7 @@ export const OptimizationLab: React.FC = () => {
                     : 'text-[#665E5A] hover:text-[#231F1E]'
                 }`}
               >
-                Estado actual
+                Tu web actual (V2)
               </button>
               <button
                 type="button"
@@ -140,7 +140,7 @@ export const OptimizationLab: React.FC = () => {
                     : 'text-[#665E5A] hover:text-[#231F1E]'
                 }`}
               >
-                Propuesta optimizada
+                Propuesta V3 optimizada
               </button>
             </div>
           </div>
@@ -150,9 +150,9 @@ export const OptimizationLab: React.FC = () => {
             {/* Top announcement bar */}
             {heroMode === 'before' ? (
               <div className="bg-[#F9DDE3] px-4 py-1.5 text-xs text-[#2E2825] overflow-hidden whitespace-nowrap text-center">
-                <span className="opacity-70">hupeteros vendidos · </span>
+                <span className="opacity-70">sde 2016 · Más de 10.000 chupeteros vendidos · </span>
                 <span>Plazo de taller: 2 días laborables · Envío 4,95 € · Gratis desde 39 € · Hecho a mano en España · </span>
-                <span className="underline">4,8 de 5 en 5.136 opinio...</span>
+                <span className="underline">4,8 de 5 en 5.1</span>
               </div>
             ) : (
               <div className="bg-[#231F1E] text-[#FBF9F6] px-4 py-2 text-xs text-center">
@@ -207,7 +207,7 @@ export const OptimizationLab: React.FC = () => {
               >
                 <p className="text-xs uppercase tracking-widest text-[#8C3752] mb-3">
                   {heroMode === 'before'
-                    ? 'HECHOS A MANO'
+                    ? 'HECHOS A MANO EN ESPAÑA'
                     : 'HECHOS A MANO EN ESPAÑA · NORMA EN 12586'}
                 </p>
                 <h4 className="font-display text-3xl lg:text-4xl font-semibold text-[#231F1E] leading-tight mb-3">
@@ -221,16 +221,18 @@ export const OptimizationLab: React.FC = () => {
                     : 'Silicona alimentaria libre de BPA y algodón orgánico personalizados a mano en 2 días laborables.'}
                 </p>
 
-                {heroMode === 'after' && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#231F1E] font-medium mb-6">
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 text-[#A8385D] fill-[#A8385D]" aria-hidden="true" />
-                      4,8/5 (5.136 familias en Revi)
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>+10.000 vendidos desde 2016</span>
-                  </div>
-                )}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#231F1E] font-medium mb-6">
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 text-[#A8385D] fill-[#A8385D]" aria-hidden="true" />
+                    4,8 de 5 · 5.136 opiniones de familias en Revi
+                  </span>
+                  {heroMode === 'after' && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>+10.000 vendidos desde 2016</span>
+                    </>
+                  )}
+                </div>
 
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="px-5 py-2.5 rounded-full bg-[#A8385D] text-white text-xs font-semibold">
@@ -261,10 +263,10 @@ export const OptimizationLab: React.FC = () => {
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
                 <h3 className="text-lg font-semibold text-[#231F1E] mb-1">
-                  Propuesta B · Tarjeta con swatches vivos
+                  Propuesta B · Tarjeta con valoración y CTA directo
                 </h3>
                 <p className="text-xs text-[#574F4B] leading-relaxed">
-                  Reemplaza el texto plano de colores por selectores interactivos, valoración Revi y CTA de personalización.
+                  Ya añadiste las bolitas de color clicables (mm-card-colors__dot). Añade ahora la estrella 4,8 ★ y un botón directo «Personalizar →».
                 </p>
               </div>
             </div>
@@ -279,7 +281,7 @@ export const OptimizationLab: React.FC = () => {
                     : 'text-[#665E5A] hover:text-[#231F1E]'
                 }`}
               >
-                Tarjeta actual
+                Tu tarjeta actual (V2)
               </button>
               <button
                 type="button"
@@ -290,7 +292,7 @@ export const OptimizationLab: React.FC = () => {
                     : 'text-[#665E5A] hover:text-[#231F1E]'
                 }`}
               >
-                Tarjeta optimizada
+                Propuesta V3 optimizada
               </button>
             </div>
 
